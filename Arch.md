@@ -1,1 +1,0 @@
-As we design the future-state process, what information would you recommend we retain from the source documents to support auditability, traceability, version management, and ongoing maintenance within SAP IPD?
