@@ -1,47 +1,11 @@
-Databricks SharePoint to ADLS Ingestion and Future Data Modeling Setup
-Objective
+try:
+    import openpyxl
+    print(f"✅ openpyxl loaded successfully. Version: {openpyxl.__version__}")
+except Exception as e:
+    print(f"❌ openpyxl failed to load: {e}")
 
-We need to build a Databricks-based ingestion job that connects to a SharePoint Online document library, identifies extracted Excel files based on SharePoint metadata, copies the selected files into the ADLS Gen2 raw zone, and then prepares the foundation for downstream processing, data modeling, and loading into Databricks-managed tables for RDDE consumption.
-
-The design should support both the immediate requirement of moving files from SharePoint to ADLS and the future requirement of converting the raw extracted files into structured, validated, queryable data assets.
-
-1. Immediate Ingestion Requirement
-
-The first stage is to create a Databricks job/notebook that performs the following:
-
-Authenticate to Microsoft Graph API using an approved Microsoft Entra App Registration.
-Connect to the approved SharePoint Online site and document library.
-Read SharePoint document library metadata.
-Identify files where metadata indicates they are ready for ingestion.
-Download the selected files from SharePoint.
-Copy the original files unchanged into the ADLS Gen2 raw zone.
-Write ingestion audit information.
-Optionally update SharePoint metadata to mark the file as ingested.
-
-Recommended flow:
-
-SharePoint Online Document Library
-→ Databricks Python Job
-→ Microsoft Graph API
-→ Metadata-Based File Selection
-→ ADLS Gen2 Raw Zone
-→ Databricks Processing Tables
-→ RDDE Target Tables / Curated Data Model
-2. Required Configuration
-Component	Required Configuration / Status
-Microsoft Entra App Registration	Required for Microsoft Graph API authentication. App registration already exists.
-Graph API Permissions	Sites.Selected is assigned. Site-specific permission still needs to be confirmed or granted for the target SharePoint site.
-SharePoint Site Permission Grant	The app registration must be explicitly granted Read or Write access to the specific SharePoint site. Write is needed if Databricks will update SharePoint metadata after ingestion.
-Client Secret or Certificate	Client secret has currently been requested. Certificate-based authentication is preferred for production.
-Databricks Secret Scope	Required to securely store tenant ID, client ID, client secret/certificate reference, storage credentials, and other sensitive configuration.
-SharePoint Site ID	Available. This is the site where extracted Excel files will be stored.
-Document Library / Drive ID	Available or to be resolved by script. This is the library where extracted Excel files will be stored.
-SharePoint Metadata Columns	Required to identify files ready for ingestion. Example: FileStatus, SourceSystem, BatchID, SourceDocumentID, VersionCode. Internal column names must be confirmed.
-ADLS Gen2 Storage Account	Required as the raw landing zone. Storage account and container need to be confirmed/configured.
-ADLS Gen2 Access from Databricks	Yet to be configured. Preferred approach is through Unity Catalog and managed identity. Alternative is service principal-based access.
-Raw ADLS Path	Yet to be configured. Recommended path: /raw/sharepoint/digitization/source_system=<SourceSystem>/batch_id=<BatchID>/ingestion_date=<YYYY-MM-DD>/.
-Databricks Workspace	Required for notebook/job execution. Workspace must have network access to Microsoft Graph and ADLS.
-Databricks Compute	Required to run the ingestion and processing job. Job cluster is preferred for scheduled production runs.
-Unity Catalog	Preferred for governing access to storage, schemas, tables, and downstream data assets.
-Audit Table	Required to track file ingestion status, source file, SharePoint item ID, ADLS path, processing timestamp, and errors.
-RDDE Target Schema / Catalog
+try:
+    import requests
+    print(f"✅ requests loaded successfully. Version: {requests.__version__}")
+except Exception as e:
+    print(f"❌ requests failed to load: {e}")
