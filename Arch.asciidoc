@@ -1,11 +1,73 @@
-try:
-    import openpyxl
-    print(f"✅ openpyxl loaded successfully. Version: {openpyxl.__version__}")
-except Exception as e:
-    print(f"❌ openpyxl failed to load: {e}")
+Hi Team,
 
-try:
-    import requests
-    print(f"✅ requests loaded successfully. Version: {requests.__version__}")
-except Exception as e:
-    print(f"❌ requests failed to load: {e}")
+I have completed some initial validation in Databricks and confirmed that I am able to access the workspace, create and run notebooks, attach to compute, run Python code, install Python packages using `%pip install`, and access Databricks secret scopes.
+
+For the next step, I am planning to build the initial SharePoint to Bronze ingestion process for the extracted Excel files. The intended flow is:
+
+SharePoint Online Extracted Files Library
+→ Databricks Python Notebook
+→ `starlink_volume/ExtractedFiles`
+→ Bronze Delta Tables
+
+To complete this work, could you please help confirm/provide the following access and setup?
+
+1. SharePoint / App Registration Setup
+
+* Create or provide an Azure App Registration for SharePoint Online access.
+* Provide Tenant ID, Client ID, and Client Secret or certificate details.
+* Grant required Microsoft Graph permissions, preferably `Sites.Selected`, or alternatively `Sites.Read.All` / `Files.Read.All` if required.
+* Grant the App Registration access to the specific SharePoint site and library containing the `Extracted Files` folder.
+* Confirm the SharePoint site URL, document library name, and folder path.
+
+2. Databricks Secret Scope
+
+* Confirm which Databricks Secret Scope should be used for this ingestion work.
+* Grant permission to store/read the following secrets:
+
+  * tenant-id
+  * client-id
+  * client-secret
+  * sharepoint-site-url
+  * sharepoint-library-name
+  * sharepoint-folder-name
+
+3. Databricks Volume Access
+
+* Grant READ and WRITE access to the following volume:
+
+`dev_catalog_rdp_optimised.rdp_optimized_starlink.starlink_volume`
+
+* Confirm whether this is the approved landing location for extracted Excel files.
+* Grant permission to create and write to the following folder:
+
+`/Volumes/dev_catalog_rdp_optimised/rdp_optimized_starlink/starlink_volume/ExtractedFiles`
+
+4. Bronze Schema and Table Permissions
+
+* Create or allow creation of a Bronze schema under the development catalog, for example:
+
+`dev_catalog_rdp_optimised.rdp_bronze`
+
+* Grant permission to create and manage Bronze tables.
+* Grant SELECT, INSERT, UPDATE/MERGE access for Bronze ingestion and audit tables.
+
+Initial Bronze tables expected:
+
+* `formulation_header_bronze`
+* `rm_specs_bronze`
+* `file_ingestion_audit`
+
+5. Notebook Processing Requirements
+   The notebook will perform the following:
+
+* Authenticate to Microsoft Graph using App Registration credentials stored in Databricks secrets.
+* List Excel files from the SharePoint `Extracted Files` folder.
+* Download file content as binary.
+* Store the Excel files unchanged in `starlink_volume/ExtractedFiles`.
+* Read Excel files from the volume.
+* Load each worksheet row into Bronze tables using a flexible `raw_json` structure.
+* Capture file-level and row-level audit metadata.
+
+Please let me know if there are any preferred naming standards, existing Bronze schemas, approved volume locations, or governance requirements that should be followed before implementation begins.
+
+Thank you.
