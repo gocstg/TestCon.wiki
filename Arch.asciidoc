@@ -1,1 +1,90 @@
-test
+## System Limitations and Gap Analysis
+
+### 1.
+
+### 2. System Limitations and Operational Dependencies
+
+**2.1 Dependency on Manual Data Verification and Approval**
+
+The workflow relies on manual review and approval of SKU–Formula mappings by Starlink Business and sampling-based verification of digitized files by Starlink IT and Business stakeholders.
+
+While these activities provide important validation controls, the approach remains dependent on human intervention and may introduce processing delays, particularly during high-volume ingestion activities.
+
+The effectiveness of these controls depends on consistent verification criteria, documented approvals, and appropriate retention of supporting evidence.
+
+**2.2 Dependency on Source Data Quality and Digitization**
+
+The quality and completeness of ingested records depend on the accuracy of source formulation documents, SKU–Formula mappings, and digitization activities performed by FREYR.
+
+Incomplete, inconsistent, or incorrectly digitized source information may result in ingestion failures or inaccurate downstream records.
+
+The existing verification and correction process mitigates these risks; however, verification based on sampling may not detect every data-quality issue.
+
+**2.3 Manual Exception Handling and Reprocessing**
+
+The ingestion workflow includes failure-log generation, root-cause analysis, correction of source files or data, and subsequent reprocessing.
+
+Depending on the identified cause, corrective actions are performed by FREYR or Starlink IT/RDDE.
+
+This process may require manual coordination between teams, potentially increasing resolution time and creating dependencies on resource availability.
+
+**2.4 Cross-System Traceability and Version Management**
+
+The workflow involves multiple systems and repositories, including SharePoint, Databricks, and RDDE.
+
+Maintaining traceability between approved source documents, transformed data, ingestion executions, and published RDDE records is essential for demonstrating data integrity.
+
+The availability of end-to-end record-level traceability, version reconciliation, and consolidated audit evidence across these systems should be validated.
+
+**2.5 Workflow Status and Operational Monitoring**
+
+The workflow uses SharePoint status updates to identify documents ready for ingestion and RDDE status updates to identify successfully ingested or published records.
+
+The reliability of the overall process depends on accurate synchronization between source document status, ingestion processing, and final record status.
+
+Any manual status updates or synchronization delays may affect reporting accuracy and operational visibility. The extent of automated monitoring and reconciliation requires confirmation.
+
+### 3. Compliance Gap Assessment
+
+The following areas require verification against applicable organizational policies, data governance requirements, and system standards.
+
+| Assessment Area | Potential Gap / Validation Requirement |
+|---|---|
+| Audit Trail | Confirm that source changes, approvals, processing executions, ingestion failures, corrective actions, and reprocessing events are recorded with appropriate timestamps and user or service identities. |
+| Access Controls | Verify that SharePoint, Databricks, and RDDE permissions follow role-based access and least-privilege principles, including service identities and external processing parties where applicable. |
+| Data Integrity | Confirm that data validation, reconciliation, and error-handling controls adequately prevent incomplete, incorrect, or duplicate formulation records from being published. |
+| Version Control | Verify that approved formulation versions and SKU–Formula mappings can be consistently traced to the corresponding ingested RDDE records. |
+| Monitoring and Incident Management | Confirm that processing failures are appropriately logged, monitored, escalated, resolved, and retained as operational evidence. |
+| Data Retention | Validate that source documents, intermediate data, processing logs, and ingestion evidence are retained and disposed of in accordance with applicable retention requirements. |
+| Change Management | Confirm that modifications to pipeline logic, transformation rules, mapping structures, and ingestion configurations follow established change management procedures. |
+
+The areas above represent assessment considerations and should not be interpreted as confirmed compliance deficiencies unless supported by documented control testing or formal gap analysis.
+
+### 4. Risk Mitigation and Remediation
+
+The existing workflow incorporates several risk-mitigation measures, including business approval of mappings, sampling-based data verification, ingestion failure logging, root-cause analysis, and correction and reprocessing of failed records.
+
+To strengthen operational control and support continued compliance, the following measures should be maintained or considered:
+
+1. **Data validation:** Maintain documented validation criteria and evidence of source-to-target data reconciliation, with automated checks where technically feasible.
+2. **Auditability:** Ensure that pipeline execution logs, transformation outcomes, ingestion status changes, and error-resolution activities remain accessible for troubleshooting and audit purposes.
+3. **Access governance:** Periodically review system permissions, service identities, and access granted to personnel involved in the ingestion process.
+4. **Exception management:** Maintain an exception register capturing failure details, root causes, responsible teams, corrective actions, and resolution status.
+5. **Version traceability:** Establish or verify traceability between approved formulation documents, relevant mapping versions, pipeline executions, and final RDDE records.
+6. **Operational monitoring:** Periodically review pipeline execution results and outstanding exceptions to identify recurring issues and opportunities for process improvement.
+
+### 5. Risk Assessment and Continued System Use
+
+The identified operational dependencies are managed through the existing verification, approval, ingestion monitoring, and exception-resolution activities.
+
+Continued operation of the solution should remain subject to applicable data governance, information security, and operational control requirements.
+
+Where formal assessment identifies a control deficiency, the relevant System Owner, Business Owner, and technical stakeholders should document the associated risk, define remediation responsibilities and target dates, and obtain appropriate risk acceptance where remediation cannot be completed immediately.
+
+Any formally accepted residual risk should be documented in the applicable risk assessment or risk register.
+
+### 6. Review and Maintenance
+
+The system limitations and compliance gap assessment should be reviewed following significant changes to the Databricks pipeline, ingestion architecture, source systems, business processes, or applicable policies and standards.
+
+Newly identified limitations, control deficiencies, and remediation activities should be documented and tracked through the established operational governance process.
